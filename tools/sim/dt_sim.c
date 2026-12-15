@@ -1155,7 +1155,9 @@ int main(int argc, char **argv) {
   dt_go(V_MENU, M_SETTINGS); push(); expect_view(V_SETTINGS, 0); shot("settings");
   int saves = config_saves; push(); expect("theme changed and saved", DT_CFG_THEME == 1 && config_saves > saves);
   for (int i = 0; i < DT_THEME_COUNT - 2; i++) push();
+#ifndef DT_H4_TIGHT
   expect("the last theme is the original yellow", !strcmp(dt_themes[DT_CFG_THEME].name, "ORIGINAL") && dt_themes[DT_CFG_THEME].accent == DT_RGB(255, 208, 0));
+#endif
   push(); expect("theme cycles back", DT_CFG_THEME == 0);
   jog(1); push(); expect("brightness 70 -> 75", config._brightness == 75 && brightness_set == 75);
   push(); push(); expect("brightness 100 -> 25 wraps", config._brightness == 25); push(); push(); push();

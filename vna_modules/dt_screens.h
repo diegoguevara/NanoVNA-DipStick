@@ -6,6 +6,13 @@
 #pragma once
 #include "dt_gfx.h"
 
+// The H4 (and its PC simulator): the image must end before the stock calibration slot
+// (Makefile, STM32F303xC.ld), so extras of this fork that don't fit there are left out.
+// The V2, F V2 and F ports (DT_V2) have room and keep them.
+#ifndef DT_V2
+#define DT_H4_TIGHT
+#endif
+
 typedef struct {
   const char *name;
   dt_color_t bg, panel, text, strong, muted, para, border, rule, accent, accent_text,
@@ -13,7 +20,11 @@ typedef struct {
              rating;                                   // the filled SWR rating squares
 } dt_theme_t;
 
-#define DT_THEME_COUNT 6
+#ifdef DT_H4_TIGHT
+#define DT_THEME_COUNT 5
+#else
+#define DT_THEME_COUNT 6                           // with ORIGINAL
+#endif
 extern const dt_theme_t dt_themes[DT_THEME_COUNT];
 
 enum {

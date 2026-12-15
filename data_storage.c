@@ -70,7 +70,7 @@ int config_recall(void) {
     return -1;
   // duplicated saved data onto sram to be able to modify marker/trace
   memcpy(&config, src, sizeof(config_t));
-#ifdef __DT_ANALYZER__
+#ifdef __DT_LITE__   // (not on the H4: no room before its calibration slot 0)
   // Settings saved with the earlier yellow DT palette: move its yellows over to LCD_DT_PALETTE's
   // colors, so the menus follow the new theme and the theme toggle still sees it as DT. Only the
   // entries still at the old yellows change; any other color the user set is kept.

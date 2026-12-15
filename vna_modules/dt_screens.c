@@ -37,11 +37,13 @@ const dt_theme_t dt_themes[DT_THEME_COUNT] = {
     DT_RGB(207,211,216), DT_RGB(86,96,108),  DT_RGB(35,42,51),    DT_RGB(255,158,27),  DT_RGB(255,179,71),
     DT_RGB(0,0,0),       DT_RGB(77,163,255), DT_RGB(255,158,27),  DT_RGB(255,158,27),  DT_RGB(26,20,10),
     DT_RGB(44,92,140),   DT_RGB(255,208,0) },
+#ifndef DT_H4_TIGHT
   { "ORIGINAL",                                       // the DT theme as it was: black and yellow
     DT_RGB(0,0,0),       DT_RGB(26,26,26),   DT_RGB(232,232,232), DT_RGB(255,255,255), DT_RGB(140,140,140),
     DT_RGB(207,207,207), DT_RGB(90,90,90),   DT_RGB(38,38,38),    DT_RGB(255,208,0),   DT_RGB(255,208,0),
     DT_RGB(0,0,0),       DT_RGB(46,224,127), DT_RGB(255,158,27),  DT_RGB(255,208,0),   DT_RGB(23,21,10),
     DT_RGB(47,122,85),   DT_RGB(255,208,0) },
+#endif
 };
 
 //------------------------------------------------------------------------------
@@ -806,9 +808,11 @@ static void build_about(const dt_model_t *m) {
   const int scale = 4, side = (dt_qr_coffee.n + 4) * scale, gap = (DT_W - 2 * side) / 3;
   qr_block(gap, y, &dt_qr_coffee, scale, "Buy me a coffee");
   qr_block(DT_W - gap - side, y, &dt_qr_youtube, scale, "YouTube: Dude Tested");
+#ifndef DT_H4_TIGHT
   y += side + 4 + dt_font_small.height + 3;        // under the QR labels, above the keys
   dt_text(DT_W / 2, y, &dt_font_small, T->muted, DT_CENTER, "Based on DipStick by Dude Tested.");
   dt_text(DT_W / 2, y + 14, &dt_font_smallb, T->accent_text, DT_CENTER, "Modified by HK3DG, Diego Guevara");
+#endif
   if (m->stamp) {                              // easter egg: 5 taps on this screen
     int sw = DT_W - 16, sh = 64, sx = 8, sy = 124;   // over the credits text
     dt_rect(sx, sy, sw, sh, T->bg);

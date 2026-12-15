@@ -100,7 +100,7 @@ int main(void) {
   memset(&config, 0, sizeof config);
   expect("config saves and loads", config_recall() == 0 && config._xtal_freq == 26000000);
   expect("saving config leaves the slots alone", get_properties(SAVEAREA_MAX - 1) != NULL);
-#ifdef __DT_ANALYZER__
+#ifdef __DT_LITE__
   {
     static const uint16_t dt[MAX_PALETTE] = LCD_DT_PALETTE;
     memset(&config, 0, sizeof config);

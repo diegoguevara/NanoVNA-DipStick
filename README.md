@@ -217,9 +217,10 @@ report its bugs, there, not here.
 - **Help pages**: tap a screen title with a **?** for what the screen does.
 - **75 Ω reference** (Settings) for TV coax and 75 Ω antennas.
 - Powers up on the **last band you used**.
-- **Six themes**: DT (black and violet), Night red, Daylight, Phosphor green,
-  Colorblind-safe and Original (the black and yellow DT theme). DipStick Lite
-  has three, under Settings → Theme: Violet, Yellow and Green. Plus
+- **Five themes**: DT (black and violet), Night red, Daylight, Phosphor green,
+  Colorblind-safe; the V2 and F V2 ports add Original (the black and yellow DT
+  theme), which the H4 has no flash room for. DipStick Lite has three, under
+  Settings → Theme: Violet, Yellow and Green. Plus
   brightness, screen orientation, jog direction, touch calibration, generator
   chip and firmware update mode in Settings.
 - Warns when nothing is connected, when the response is flat (dummy load or
