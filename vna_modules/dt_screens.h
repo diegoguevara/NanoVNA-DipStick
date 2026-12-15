@@ -13,7 +13,7 @@ typedef struct {
              rating;                                   // the filled SWR rating squares
 } dt_theme_t;
 
-#define DT_THEME_COUNT 5
+#define DT_THEME_COUNT 6
 extern const dt_theme_t dt_themes[DT_THEME_COUNT];
 
 enum {

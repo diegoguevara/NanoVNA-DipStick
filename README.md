@@ -217,9 +217,11 @@ report its bugs, there, not here.
 - **Help pages**: tap a screen title with a **?** for what the screen does.
 - **75 Ω reference** (Settings) for TV coax and 75 Ω antennas.
 - Powers up on the **last band you used**.
-- **Five themes**: DT (black and violet), Night red, Daylight, Phosphor green,
-  Colorblind-safe. Plus brightness, screen orientation, jog direction, touch
-  calibration, generator chip and firmware update mode in Settings.
+- **Six themes**: DT (black and violet), Night red, Daylight, Phosphor green,
+  Colorblind-safe and Original (the black and yellow DT theme). DipStick Lite
+  has three, under Settings → Theme: Violet, Yellow and Green. Plus
+  brightness, screen orientation, jog direction, touch calibration, generator
+  chip and firmware update mode in Settings.
 - Warns when nothing is connected, when the response is flat (dummy load or
   lossy coax), and when there is no calibration.
 - A small easter egg, hidden on the About screen.

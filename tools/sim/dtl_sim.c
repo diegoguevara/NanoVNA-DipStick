@@ -831,6 +831,23 @@ int main(int argc, char **argv) {
     long_push(); L.sel = LM_SET; push(); L.sel = SX(LM_PWR); push(); expect("Power on back to last band", !(L_CFG_BAND & L_BAND_PWR_MENU));
     dt_ui_start(); expect("power on: Antenna Check again", L.view == LV_CHECK && dt_band == 7);
   }
+  {
+    // Theme (Settings): Violet, Yellow, Green, in the high half of the coax byte
+    L_CFG_COAX = 3;                                // settings saved before Themes: a coax, no theme
+    dt_ui_start(); expect("no theme saved: Violet", !strcmp(l_menu_value(LM_THEME), "Violet") && l_accent == RGB565(180, 140, 255));
+    long_push(); L.sel = LM_SET; push(); L.sel = SX(LM_THEME);
+    int sv = config_saves; push(); screen("menu_theme_yellow");
+    expect("Theme -> Yellow, saved, the coax kept", !strcmp(l_menu_value(LM_THEME), "Yellow") && config_saves == sv + 1 && L_COAX_IDX == 3);
+    expect("the title bar is yellow", fb[0][0][0] > 200 && fb[0][0][1] > 150 && fb[0][0][2] < 60);
+    push(); expect("Theme -> Green", !strcmp(l_menu_value(LM_THEME), "Green") && l_accent == RGB565(0, 200, 160)); screen("menu_theme_green");
+    expect("the title bar is green", fb[0][0][0] < 60 && fb[0][0][1] > 150 && fb[0][0][2] > 120);
+    dt_ui_start(); expect("the theme is kept at power on", l_accent == RGB565(0, 200, 160));
+    long_push(); L.sel = LM_SET; push(); L.sel = SX(LM_THEME);
+    push(); expect("Theme -> back to Violet", !strcmp(l_menu_value(LM_THEME), "Violet") && l_accent == RGB565(180, 140, 255) && L_COAX_IDX == 3);
+    L.sel = LM_CABLE; long_push(); L.sel = LM_CABLE; push(); jog(1);
+    expect("Cable Check's coax jog keeps the theme", L_COAX_IDX == 4 && L_THEME_IDX == 0);
+    L_CFG_COAX = 0; long_push();                   // as the rest of the run expects
+  }
   printf("7. Battery in the title bar\n");
   {
     // room in the bar at 100 %: title, band (or range) name and battery must not touch

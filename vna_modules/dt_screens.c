@@ -37,6 +37,11 @@ const dt_theme_t dt_themes[DT_THEME_COUNT] = {
     DT_RGB(207,211,216), DT_RGB(86,96,108),  DT_RGB(35,42,51),    DT_RGB(255,158,27),  DT_RGB(255,179,71),
     DT_RGB(0,0,0),       DT_RGB(77,163,255), DT_RGB(255,158,27),  DT_RGB(255,158,27),  DT_RGB(26,20,10),
     DT_RGB(44,92,140),   DT_RGB(255,208,0) },
+  { "ORIGINAL",                                       // the DT theme as it was: black and yellow
+    DT_RGB(0,0,0),       DT_RGB(26,26,26),   DT_RGB(232,232,232), DT_RGB(255,255,255), DT_RGB(140,140,140),
+    DT_RGB(207,207,207), DT_RGB(90,90,90),   DT_RGB(38,38,38),    DT_RGB(255,208,0),   DT_RGB(255,208,0),
+    DT_RGB(0,0,0),       DT_RGB(46,224,127), DT_RGB(255,158,27),  DT_RGB(255,208,0),   DT_RGB(23,21,10),
+    DT_RGB(47,122,85),   DT_RGB(255,208,0) },
 };
 
 //------------------------------------------------------------------------------
