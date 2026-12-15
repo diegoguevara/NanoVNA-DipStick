@@ -16,27 +16,27 @@ const dt_theme_t dt_themes[DT_THEME_COUNT] = {
     DT_RGB(0,0,0),       DT_RGB(26,26,26),   DT_RGB(232,232,232), DT_RGB(255,255,255), DT_RGB(140,140,140),
     DT_RGB(207,207,207), DT_RGB(90,90,90),   DT_RGB(38,38,38),    DT_RGB(180,140,255), DT_RGB(180,140,255),
     DT_RGB(0,0,0),       DT_RGB(46,224,127), DT_RGB(255,158,27),  DT_RGB(180,140,255), DT_RGB(16,13,23),
-    DT_RGB(47,122,85) },
+    DT_RGB(47,122,85),   DT_RGB(180,140,255) },
   { "NIGHT",
     DT_RGB(0,0,0),       DT_RGB(22,4,4),     DT_RGB(200,70,58),   DT_RGB(255,90,74),   DT_RGB(122,42,34),
     DT_RGB(166,58,48),   DT_RGB(74,20,16),   DT_RGB(34,8,6),      DT_RGB(200,40,28),   DT_RGB(255,106,85),
     DT_RGB(0,0,0),       DT_RGB(255,138,112),DT_RGB(255,106,85),  DT_RGB(255,90,74),   DT_RGB(20,3,2),
-    DT_RGB(90,26,20) },
+    DT_RGB(90,26,20),    DT_RGB(255,208,0) },
   { "DAY",
     DT_RGB(255,255,255), DT_RGB(241,238,228),DT_RGB(26,26,26),    DT_RGB(0,0,0),       DT_RGB(94,94,94),
     DT_RGB(42,42,42),    DT_RGB(138,138,138),DT_RGB(214,210,198), DT_RGB(20,70,184),   DT_RGB(20,70,184),
     DT_RGB(255,255,255), DT_RGB(11,122,59),  DT_RGB(184,80,0),    DT_RGB(20,70,184),   DT_RGB(227,234,248),
-    DT_RGB(74,154,108) },
+    DT_RGB(74,154,108),  DT_RGB(230,165,0) },
   { "PHOSPHOR",
     DT_RGB(2,10,4),      DT_RGB(10,31,15),   DT_RGB(108,240,140), DT_RGB(184,255,200), DT_RGB(47,122,69),
     DT_RGB(88,200,116),  DT_RGB(31,90,48),   DT_RGB(14,42,22),    DT_RGB(51,255,102),  DT_RGB(51,255,102),
     DT_RGB(2,16,6),      DT_RGB(184,255,200),DT_RGB(51,255,102),  DT_RGB(51,255,102),  DT_RGB(6,24,11),
-    DT_RGB(31,90,48) },
+    DT_RGB(31,90,48),    DT_RGB(255,208,0) },
   { "CB SAFE",
     DT_RGB(0,0,0),       DT_RGB(20,26,36),   DT_RGB(232,232,232), DT_RGB(255,255,255), DT_RGB(140,148,158),
     DT_RGB(207,211,216), DT_RGB(86,96,108),  DT_RGB(35,42,51),    DT_RGB(255,158,27),  DT_RGB(255,179,71),
     DT_RGB(0,0,0),       DT_RGB(77,163,255), DT_RGB(255,158,27),  DT_RGB(255,158,27),  DT_RGB(26,20,10),
-    DT_RGB(44,92,140) },
+    DT_RGB(44,92,140),   DT_RGB(255,208,0) },
 };
 
 //------------------------------------------------------------------------------
@@ -281,13 +281,11 @@ int dt_stars(float swr) {                               // by the SWR as shown, 
 }
 
 // The rating: five squares, as on DipStick Lite, ending at x_right with their top at y. Each is s
-// wide and the first n are filled: the DT theme's accent there, yellow on the other themes (a deeper
-// gold on the white Day theme), the rest dim.
+// wide and the first n are filled in the theme's rating color, the rest dim.
 static void rating(int x_right, int y, int s, int n) {
   int pitch = s + s / 2 - 1;                           // 14 px squares step 20, 9 px ones step 12
   int x = x_right - 4 * pitch - s;
-  dt_color_t on = T == &dt_themes[0] ? T->accent
-                : T == &dt_themes[2] ? DT_RGB(230, 165, 0) : DT_RGB(255, 208, 0);
+  dt_color_t on = T->rating;
   dt_color_t off = T->rule == T->border ? T->muted : T->border;
   for (int i = 0; i < 5; i++) dt_rect(x + i * pitch, y, s, s, i < n ? on : off);
 }

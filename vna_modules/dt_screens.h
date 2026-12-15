@@ -9,7 +9,8 @@
 typedef struct {
   const char *name;
   dt_color_t bg, panel, text, strong, muted, para, border, rule, accent, accent_text,
-             on_accent, good, warn, trace_color, band_fill, two_line;
+             on_accent, good, warn, trace_color, band_fill, two_line,
+             rating;                                   // the filled SWR rating squares
 } dt_theme_t;
 
 #define DT_THEME_COUNT 5
