@@ -1020,7 +1020,9 @@ int main(int argc, char **argv) {
     dt_fmt_freq(b, 125000);     expect("125 kHz", !strcmp(b, "125 kHz"));
     dt_fmt_fixed(b, -1.25f, 2); expect("-1.25", !strcmp(b, "-1.25"));
     dt_fmt_fixed(b, 50.0f, 0);  expect("50, no point", !strcmp(b, "50"));
+#ifndef DT_H4_TIGHT
     U.tune_f = 14200100; dt_tune_apply(); loop_once(); shot("tune_100hz");   // FREQUENCY 14.2001 MHz
+#endif
   }
   U.tune_f = 14050000; dt_tune_apply(); loop_once();
   expect("back at 14.050 MHz: SWR 1.20", U.tune_have && fabsf(U.tune_swr - 1.20f) < 0.03f);

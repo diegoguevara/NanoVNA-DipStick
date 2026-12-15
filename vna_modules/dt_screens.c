@@ -548,10 +548,12 @@ static void build_tune(const dt_model_t *m) {
   y += h;
   // Detail rows
   int rh = 29;
+#ifndef DT_H4_TIGHT
   if (m->tune_f >= 1000000 && m->tune_f % 10000) {  // a 100 Hz or 1 kHz step shows: 14.2001 MHz
     uint32_t s = m->tune_f % 1000 ? 100 : 1000;      // (integer digits: a float can't hold 2400.0001)
     cat(fmt_scaled(b1, m->tune_f / s, 1000000 / s), " MHz");
   } else
+#endif
     dt_fmt_freq(b1, m->tune_f);
   row(y, rh, "FREQUENCY", dt_strdup(b1), T->accent_text); y += rh;
   dt_fmt_freq(b1, m->tune_step);
