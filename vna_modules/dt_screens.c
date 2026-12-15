@@ -544,7 +544,15 @@ static void build_tune(const dt_model_t *m) {
   y += h;
   // Detail rows
   int rh = 29;
-  dt_fmt_freq(b1, m->tune_f);
+  if (m->tune_f >= 1000000 && m->tune_f % 10000) {  // a 100 Hz or 1 kHz step shows: 14.2001 MHz
+    int d = m->tune_f % 1000 ? 4 : 3;                // (integer digits: a float can't hold 2400.0001)
+    uint32_t r = m->tune_f % 1000000 / (d == 4 ? 100 : 1000);
+    char *p = dt_fmt_uint(b1, m->tune_f / 1000000);
+    *p++ = '.';
+    for (int k = d - 1; k >= 0; k--, r /= 10) p[k] = '0' + r % 10;
+    cat(p + d, " MHz");
+  } else
+    dt_fmt_freq(b1, m->tune_f);
   row(y, rh, "FREQUENCY", dt_strdup(b1), T->accent_text); y += rh;
   dt_fmt_freq(b1, m->tune_step);
   row(y, rh, "STEP", dt_strdup(b1), T->text); y += rh;

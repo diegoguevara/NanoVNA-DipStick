@@ -1493,6 +1493,7 @@ static void l_key(int k) {
           float m = l_cx_len_m();
           L_CFG_FLAGS ^= L_FLAG_METRES; config_save();
           float v = (L_CFG_FLAGS & L_FLAG_METRES) ? m : m * 3.28084f;
+          if (v > 999.9f) v = 999.9f;              // the most the length can be set to (and fits int16)
           L.cx_len10 = (int16_t)(v * 10.0f + 0.5f);
           L.dirty = true;
         }

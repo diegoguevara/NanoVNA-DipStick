@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # the tags, for the firmware's version (git describe)
 
       - name: Install the ARM toolchain
         run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi
@@ -40,6 +42,7 @@ jobs:
 
       - name: Run the simulator tests
         working-directory: tools/sim
+        shell: bash   # -eo pipefail: a simulator's own failure is not hidden by tee
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
@@ -51,6 +54,7 @@ jobs:
 
       - name: Run the simulator tests for the NanoVNA V2_2 port (DT_V2)
         working-directory: tools/sim
+        shell: bash   # -eo pipefail: a simulator's own failure is not hidden by tee
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
@@ -62,6 +66,7 @@ jobs:
 
       - name: Run the simulator tests for the NanoVNA-F V2 port (DT_FV2)
         working-directory: tools/sim
+        shell: bash   # -eo pipefail: a simulator's own failure is not hidden by tee
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
@@ -73,6 +78,7 @@ jobs:
 
       - name: Run the simulator tests for the NanoVNA-F V2 Rev.C port (DT_FV2_REVC)
         working-directory: tools/sim
+        shell: bash   # -eo pipefail: a simulator's own failure is not hidden by tee
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
@@ -84,6 +90,7 @@ jobs:
 
       - name: Run the DipStick Lite simulator tests
         working-directory: tools/sim
+        shell: bash   # -eo pipefail: a simulator's own failure is not hidden by tee
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
@@ -94,6 +101,7 @@ jobs:
 
       - name: Run the calibration storage tests (H and H4 flash layouts)
         working-directory: tools/sim
+        shell: bash   # -eo pipefail: a simulator's own failure is not hidden by tee
         env:
           ASAN_OPTIONS: detect_leaks=0
         run: |
