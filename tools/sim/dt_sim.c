@@ -1013,6 +1013,15 @@ int main(int argc, char **argv) {
   U.tune_f = 600000000; dt_tune_apply(); loop_once(); dt_build_model();
   expect("no calibration at 600 MHz: warned", U.tune_cal < 0 && M.uncal);
   shot("tune_uncal");
+  { // frequency text: 100 Hz and 1 kHz steps show in full (integer digits), the rest as before
+    char b[24];
+    dt_fmt_freq(b, 14050000);   expect("14.050 MHz", !strcmp(b, "14.050 MHz"));
+    dt_fmt_freq(b, 432100000);  expect("432.10 MHz", !strcmp(b, "432.10 MHz"));
+    dt_fmt_freq(b, 125000);     expect("125 kHz", !strcmp(b, "125 kHz"));
+    dt_fmt_fixed(b, -1.25f, 2); expect("-1.25", !strcmp(b, "-1.25"));
+    dt_fmt_fixed(b, 50.0f, 0);  expect("50, no point", !strcmp(b, "50"));
+    U.tune_f = 14200100; dt_tune_apply(); loop_once(); shot("tune_100hz");   // FREQUENCY 14.2001 MHz
+  }
   U.tune_f = 14050000; dt_tune_apply(); loop_once();
   expect("back at 14.050 MHz: SWR 1.20", U.tune_have && fabsf(U.tune_swr - 1.20f) < 0.03f);
   // One firmware pass: the 14.050 sweep completes, the jog steps to 14.150 in ui_process(),
