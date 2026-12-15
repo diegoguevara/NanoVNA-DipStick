@@ -1750,11 +1750,11 @@ static freq_t dt_kp_value(uint32_t unit) {
     digits = true;
     if (!point) whole = whole * 10 + (*s - '0');
     else if (div < 1000000) { frac = frac * 10 + (*s - '0'); div *= 10; }
-    if (whole > 100000000ULL) return 0;
+    if (whole > 100000000ULL) return 0xFFFFFFFFu;  // too big: "Too high", not "Too low"
   }
   if (!digits) return 0;
   uint64_t hz = whole * unit + frac * unit / div;
-  return hz > 0xFFFFFFFFULL ? 0 : (freq_t)hz;
+  return hz > 0xFFFFFFFFULL ? 0xFFFFFFFFu : (freq_t)hz;
 }
 
 static void dt_kp_enter(uint32_t unit) {
@@ -1769,9 +1769,9 @@ static void dt_kp_enter(uint32_t unit) {
   if (!U.kp[0]) { dt_go(V_TUNE, 0); return; }      // nothing typed: back unchanged
   if (f < DT_KP_MIN || f > FREQUENCY_MAX) {
 #ifdef DT_V2
-    U.kp_err = f && f < DT_KP_MIN ? "Too low: 10 kHz or more" : "Too high for this unit";
+    U.kp_err = f < DT_KP_MIN ? "Too low: 10 kHz or more" : "Too high for this unit";
 #else
-    U.kp_err = f && f < DT_KP_MIN ? "Too low: 10 kHz or more" : "Too high for the H4";
+    U.kp_err = f < DT_KP_MIN ? "Too low: 10 kHz or more" : "Too high for the H4";
 #endif
     U.dirty = true;
     return;

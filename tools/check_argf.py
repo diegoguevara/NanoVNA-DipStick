@@ -18,8 +18,10 @@ PRINTF = re.compile(r'\b(plot_printf|shell_printf|chprintf|chsnprintf|lcd_printf
 CONV = re.compile(r'%[-+ #0]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:l|ll|h|hh)?([a-zA-Z%])')
 
 def compile_lines():
-    out = subprocess.run(['make', '-n', '-B', 'TARGET=F072'] + sys.argv[1:], capture_output=True, text=True).stdout
-    for line in out.splitlines():
+    r = subprocess.run(['make', '-n', '-B', 'TARGET=F072'] + sys.argv[1:], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f'check_argf: make -n failed:\n{r.stderr}')
+    for line in r.stdout.splitlines():
         if not line.startswith('echo arm-none-eabi-gcc') and not line.startswith('arm-none-eabi-gcc'):
             continue
         if '-c ' not in line:
@@ -41,6 +43,8 @@ def preprocess(line):
         cleaned.append(a)
     src = cleaned[-1]
     r = subprocess.run(cleaned + ['-E', '-P', '-o', '-'], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f'check_argf: preprocessing {src} failed:\n{r.stderr}')
     return src, r.stdout
 
 def calls(text):
@@ -73,4 +77,6 @@ for line in compile_lines():
         if nf and wrapped < nf:
             print(f'{src}: {nf} %f but {wrapped} ARG_F(): {" ".join(call.split())[:110]}'); bad += 1
 print(f'check_argf: {checked} printf calls with conversions checked, {bad} problem(s)')
+if not checked:
+    sys.exit('check_argf: no printf calls found, so nothing was checked (did the make -n output change?)')
 sys.exit(1 if bad else 0)

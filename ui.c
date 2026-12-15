@@ -3451,11 +3451,11 @@ static int num_keypad_click(int c, int kp_index) {
       uint16_t scale = c - KP_k + 1;
       scale+= (scale<<1);
       int i = period_pos(); if (scale + i > NUMINPUT_LEN) scale = NUMINPUT_LEN - i;
-      do {
+      while (scale--) {                  // scale is 0 when the input is full: then nothing to shift
         char v = kp_buf[i+1]; if (v == 0 || kp_buf[i] == 0) {v = '0'; kp_buf[i+2] = 0;}
         kp_buf[i+1] = kp_buf[i];
         kp_buf[i++] = v;
-      } while (--scale);
+      }
     } else if (c >= KP_m && c <= KP_p) { // Apply m, u, n, p input (add format at end for atof function)
       const char prefix[] = {'m', 'u', 'n', 'p'};
       kp_buf[kp_index  ] = prefix[c - KP_m];

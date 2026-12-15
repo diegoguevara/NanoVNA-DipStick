@@ -448,7 +448,9 @@ si5351_get_harmonic_lvl(uint32_t freq){
   uint16_t i;
   for (i = 0; ; i++){
     uint32_t f = band_s[i].freq; if (f < 20) f*=config._harmonic_freq_threshold;
-    if (freq <= f)
+    // every table ends with the 11th harmonic: above it (a frequency past the table, or a low
+    // threshold) stay there rather than read past the table's end
+    if (freq <= f || band_s[i].freq == 11)
       return i;
   }
   return i;

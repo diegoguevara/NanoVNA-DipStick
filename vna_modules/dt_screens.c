@@ -58,6 +58,18 @@ char *dt_fmt_uint(char *p, uint32_t v) {
   return p;
 }
 
+// n / scale with its decimals: (14200100, 1000000) is "14.200100"; scale 1 is no point
+static char *fmt_scaled(char *p, uint32_t n, uint32_t scale) {
+  p = dt_fmt_uint(p, n / scale);
+  if (scale > 1) {
+    *p++ = '.';
+    uint32_t f = n % scale;
+    for (uint32_t d = scale / 10; d; d /= 10) { *p++ = '0' + (f / d) % 10; }
+    *p = 0;
+  }
+  return p;
+}
+
 char *dt_fmt_fixed(char *p, float v, int decimals) {
   if (v < 0) { *p++ = '-'; v = -v; }
   // Cap the size: an infinite or huge value (R and X near an open) would make the cast below
@@ -65,15 +77,7 @@ char *dt_fmt_fixed(char *p, float v, int decimals) {
   if (!(v < 99999.0f)) v = 99999.0f;               // (99999.99 would round up to 100000 in float)
   uint32_t scale = 1;
   for (int i = 0; i < decimals; i++) scale *= 10;
-  uint32_t n = (uint32_t)(v * scale + 0.5f);
-  p = dt_fmt_uint(p, n / scale);
-  if (decimals) {
-    *p++ = '.';
-    uint32_t f = n % scale;
-    for (uint32_t d = scale / 10; d; d /= 10) { *p++ = '0' + (f / d) % 10; }
-    *p = 0;
-  }
-  return p;
+  return fmt_scaled(p, (uint32_t)(v * scale + 0.5f), scale);
 }
 
 static char *cat(char *p, const char *s) { while (*s) *p++ = *s++; *p = 0; return p; }
@@ -551,7 +555,13 @@ static void build_tune(const dt_model_t *m) {
   y += h;
   // Detail rows
   int rh = 29;
-  dt_fmt_freq(b1, m->tune_f);
+#ifndef DT_H4_TIGHT
+  if (m->tune_f >= 1000000 && m->tune_f % 10000) {  // a 100 Hz or 1 kHz step shows: 14.2001 MHz
+    uint32_t s = m->tune_f % 1000 ? 100 : 1000;      // (integer digits: a float can't hold 2400.0001)
+    cat(fmt_scaled(b1, m->tune_f / s, 1000000 / s), " MHz");
+  } else
+#endif
+    dt_fmt_freq(b1, m->tune_f);
   row(y, rh, "FREQUENCY", dt_strdup(b1), T->accent_text); y += rh;
   dt_fmt_freq(b1, m->tune_step);
   row(y, rh, "STEP", dt_strdup(b1), T->text); y += rh;
