@@ -1407,15 +1407,15 @@ enum {
 [LCD_TXT_SHADOW_COLOR ] = RGB565(  0,  0,  0), \
 }
 
-// Dude Tested theme: black background, brand yellow menus and main trace
+// Dude Tested theme: black background, violet menus and main trace
 #define LCD_DT_PALETTE {\
 [LCD_BG_COLOR         ] = RGB565(  0,  0,  0), \
 [LCD_FG_COLOR         ] = RGB565(255,255,255), \
 [LCD_GRID_COLOR       ] = RGB565( 96, 96, 96), \
-[LCD_MENU_COLOR       ] = RGB565(255,208,  0), \
+[LCD_MENU_COLOR       ] = RGB565(180,140,255), \
 [LCD_MENU_TEXT_COLOR  ] = RGB565(  0,  0,  0), \
-[LCD_MENU_ACTIVE_COLOR] = RGB565(200,160,  0), \
-[LCD_TRACE_1_COLOR    ] = RGB565(255,208,  0), \
+[LCD_MENU_ACTIVE_COLOR] = RGB565(140,100,220), \
+[LCD_TRACE_1_COLOR    ] = RGB565(180,140,255), \
 [LCD_TRACE_2_COLOR    ] = RGB565(  0,216,255), \
 [LCD_TRACE_3_COLOR    ] = RGB565(  0,230,118), \
 [LCD_TRACE_4_COLOR    ] = RGB565(255,  0,255), \

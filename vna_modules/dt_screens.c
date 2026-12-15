@@ -14,8 +14,8 @@
 const dt_theme_t dt_themes[DT_THEME_COUNT] = {
   { "DT",
     DT_RGB(0,0,0),       DT_RGB(26,26,26),   DT_RGB(232,232,232), DT_RGB(255,255,255), DT_RGB(140,140,140),
-    DT_RGB(207,207,207), DT_RGB(90,90,90),   DT_RGB(38,38,38),    DT_RGB(255,208,0),   DT_RGB(255,208,0),
-    DT_RGB(0,0,0),       DT_RGB(46,224,127), DT_RGB(255,158,27),  DT_RGB(255,208,0),   DT_RGB(23,21,10),
+    DT_RGB(207,207,207), DT_RGB(90,90,90),   DT_RGB(38,38,38),    DT_RGB(180,140,255), DT_RGB(180,140,255),
+    DT_RGB(0,0,0),       DT_RGB(46,224,127), DT_RGB(255,158,27),  DT_RGB(180,140,255), DT_RGB(16,13,23),
     DT_RGB(47,122,85) },
   { "NIGHT",
     DT_RGB(0,0,0),       DT_RGB(22,4,4),     DT_RGB(200,70,58),   DT_RGB(255,90,74),   DT_RGB(122,42,34),
@@ -281,11 +281,13 @@ int dt_stars(float swr) {                               // by the SWR as shown, 
 }
 
 // The rating: five squares, as on DipStick Lite, ending at x_right with their top at y. Each is s
-// wide and the first n are filled: always yellow (a deeper gold on the white Day theme), the rest dim.
+// wide and the first n are filled: the DT theme's accent there, yellow on the other themes (a deeper
+// gold on the white Day theme), the rest dim.
 static void rating(int x_right, int y, int s, int n) {
   int pitch = s + s / 2 - 1;                           // 14 px squares step 20, 9 px ones step 12
   int x = x_right - 4 * pitch - s;
-  dt_color_t on = T == &dt_themes[2] ? DT_RGB(230, 165, 0) : DT_RGB(255, 208, 0);
+  dt_color_t on = T == &dt_themes[0] ? T->accent
+                : T == &dt_themes[2] ? DT_RGB(230, 165, 0) : DT_RGB(255, 208, 0);
   dt_color_t off = T->rule == T->border ? T->muted : T->border;
   for (int i = 0; i < 5; i++) dt_rect(x + i * pitch, y, s, s, i < n ? on : off);
 }
