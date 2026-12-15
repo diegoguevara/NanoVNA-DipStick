@@ -36,6 +36,12 @@ int load_properties(uint32_t id) { return caldata_recall(id); }
 
 #include "../../data_storage.c"
 #define MEASURE_UPD_SWEEP  (1<<0)          // as vna_modules/dt_plot.c defines it before this include
+// dt_analyzer.c calls these (from dt_plot.c in the firmware). This test never reaches that code,
+// and --gc-sections drops it, so they stay undefined; declared, so GCC 14+ still compiles the file
+// (it rejects implicit declarations), and a test that did call one would fail to link.
+float swr(int i, const float *v);
+float resistance(int i, const float *v);
+float reactance(int i, const float *v);
 #include "../../vna_modules/dt_analyzer.c"
 
 static int fails;
