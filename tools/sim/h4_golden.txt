@@ -20,7 +20,7 @@
 20_tune_uncal b0cb9f289185bda4
 21_keypad cc1081b459914e93
 22_keypad_error 010dcfc00bb1136a
-23_about_stamp c3b0ef3ae095c661
+23_about_stamp 4d6cfba946d24b15
 24_check_open 30d56d6fcc47b1d4
 25_multi_hf 9865c6e5a0b3fc45
 26_multi_vhf 60fdbb0b7b0e5c76
@@ -30,7 +30,7 @@
 30_check_uncal 52308b2993dc1e8b
 31_settings c9ac2d5bab2214ba
 32_settings_dfu_armed d7efc5f003529a4b
-33_about da615fcdd713dd9c
+33_about 79f957ec6a23bee8
 34_chart_swr 6e41cfa102f8d2ae
 35_chart_smith 81cc314ab3aefbd9
 36_chart_rx e1d9b31a577441ef

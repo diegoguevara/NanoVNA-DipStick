@@ -801,6 +801,9 @@ static void build_about(const dt_model_t *m) {
   const int scale = 4, side = (dt_qr_coffee.n + 4) * scale, gap = (DT_W - 2 * side) / 3;
   qr_block(gap, y, &dt_qr_coffee, scale, "Buy me a coffee");
   qr_block(DT_W - gap - side, y, &dt_qr_youtube, scale, "YouTube: Dude Tested");
+  y += side + 4 + dt_font_small.height + 3;        // under the QR labels, above the keys
+  dt_text(DT_W / 2, y, &dt_font_small, T->muted, DT_CENTER, "Based on DipStick by Dude Tested.");
+  dt_text(DT_W / 2, y + 14, &dt_font_smallb, T->accent_text, DT_CENTER, "Modified by HK3DG, Diego Guevara");
   if (m->stamp) {                              // easter egg: 5 taps on this screen
     int sw = DT_W - 16, sh = 64, sx = 8, sy = 124;   // over the credits text
     dt_rect(sx, sy, sw, sh, T->bg);

@@ -30,7 +30,7 @@
 30_menu_dfu_armed 139e6c99e053b912
 31_menu_link d4b41c8ad67e6cdf
 32_menu_link_serial 475a83c8680b3201
-33_about ea17012287cad08d
+33_about e38717b7920370ad
 34_bands d139fe80c31bfead
 35_menu_power_on 1998a95f94618207
 36_menu_battery 4a10f5651c43289c
