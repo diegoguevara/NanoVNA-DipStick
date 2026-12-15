@@ -32,7 +32,7 @@
 32_settings_dfu_armed d7efc5f003529a4b
 33_about da615fcdd713dd9c
 34_chart_swr 6e41cfa102f8d2ae
-35_chart_smith 03bb346a51ad07b1
+35_chart_smith 81cc314ab3aefbd9
 36_chart_rx e1d9b31a577441ef
 37_menu_advanced_row de3d899e809ec55d
 38_advanced 831d324683cdb647
