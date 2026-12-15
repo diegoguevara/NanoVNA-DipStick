@@ -100,6 +100,23 @@ int main(void) {
   memset(&config, 0, sizeof config);
   expect("config saves and loads", config_recall() == 0 && config._xtal_freq == 26000000);
   expect("saving config leaves the slots alone", get_properties(SAVEAREA_MAX - 1) != NULL);
+#ifdef __DT_LITE__
+  {
+    static const uint16_t dt[MAX_PALETTE] = LCD_DT_PALETTE;
+    memset(&config, 0, sizeof config);
+    config._lcd_palette[LCD_MENU_COLOR]        = RGB565(255,208,0);   // as saved by the yellow DT theme
+    config._lcd_palette[LCD_MENU_ACTIVE_COLOR] = RGB565(200,160,0);
+    config._lcd_palette[LCD_TRACE_1_COLOR]     = RGB565(255,208,0);
+    config._lcd_palette[LCD_TRACE_2_COLOR]     = RGB565(1,2,3);       // a color the user set
+    config_save();
+    memset(&config, 0, sizeof config);
+    expect("a saved yellow DT palette loads as the current DT palette", config_recall() == 0 &&
+           config._lcd_palette[LCD_MENU_COLOR] == dt[LCD_MENU_COLOR] &&
+           config._lcd_palette[LCD_MENU_ACTIVE_COLOR] == dt[LCD_MENU_ACTIVE_COLOR] &&
+           config._lcd_palette[LCD_TRACE_1_COLOR] == dt[LCD_TRACE_1_COLOR]);
+    expect("other saved colors are kept", config._lcd_palette[LCD_TRACE_2_COLOR] == RGB565(1,2,3));
+  }
+#endif
 
   printf("6. Erase all\n");
   clear_all_config_prop_data();

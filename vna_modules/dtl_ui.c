@@ -14,7 +14,7 @@
 // Settings kept in the config's spare bytes (same places as the H4 build)
 #define L_CFG_FLAGS  config._reserved[1]
 #define L_CFG_BAND   config._reserved[2]   // last band used + 1 (0 = none); bit5 power-on menu; bit7 ITU with FLAGS 0x04
-#define L_CFG_COAX   config._reserved[0]   // Cable Check coax type (the H4 keeps its theme here; Lite has none)
+#define L_CFG_COAX   config._reserved[0]   // bits 0-3: Cable Check coax type; bits 4-7: theme (0 = Violet)
 #define L_FLAG_ROT_ALT 0x01                // the other portrait orientation
 #define L_FLAG_JOG_REV 0x02                // jog direction reversed
 #define L_FLAG_ITU0    0x04                // ITU region bit 0 (shared with H4)
@@ -40,7 +40,8 @@ void lcd_set_rotation(uint8_t r);
 #define C_TEXT   RGB565(255, 255, 255)
 #define C_MUTED  RGB565(205, 205, 205)
 #define C_LINE   RGB565(70, 70, 70)
-#define C_ACCENT RGB565(255, 200, 0)
+#define C_ACCENT l_accent                // the theme's colour (Settings > Theme), see l_themes
+#define C_FAIR   RGB565(255, 200, 0)    // SWR 1.5 to 2: between C_GOOD and C_BAD
 #define C_GOOD   RGB565(40, 220, 90)
 #define C_WARN   RGB565(255, 140, 0)
 #define C_BAD    RGB565(255, 60, 60)
@@ -60,11 +61,11 @@ enum { LV_MENU, LV_CHECK, LV_BANDS, LV_TUNE, LV_CHART, LV_CABLE, LV_COAX, LV_CAL
 #endif
 // One table for both lists: the main menu is the entries up to Settings, and
 // the Settings list is the ones after it (LM_GEN on), as on the H4 (issue #97)
-enum { LM_CHECK, LM_TUNE, LM_CHART, LM_SMITH_E LM_HF, LM_CABLE, LM_COAX, LM_CAL, LM_SET, LM_GEN, LM_ROT, LM_JOG, LM_PWR, LM_ITU, LM_LINK, LM_TOUCH, LM_DFU, LM_ABOUT, LM_COUNT };
+enum { LM_CHECK, LM_TUNE, LM_CHART, LM_SMITH_E LM_HF, LM_CABLE, LM_COAX, LM_CAL, LM_SET, LM_GEN, LM_ROT, LM_THEME, LM_JOG, LM_PWR, LM_ITU, LM_LINK, LM_TOUCH, LM_DFU, LM_ABOUT, LM_COUNT };
 #define LM_MAIN_N  LM_GEN                  // entries on the main menu
 #define LM_SET_N   (LM_COUNT - LM_GEN)     // entries under Settings
 static const char *const l_menu[LM_COUNT] = {
-  "Antenna Check", "Tune Mode", "SWR Chart", LM_SMITH_S "HF Overview", "Cable Check", "Coax Test", "Calibrate", "Settings", "Generator", "Screen", "Jog", "Power on", "ITU region", "PC link", "Touch cal", "Firmware", "About"
+  "Antenna Check", "Tune Mode", "SWR Chart", LM_SMITH_S "HF Overview", "Cable Check", "Coax Test", "Calibrate", "Settings", "Generator", "Screen", "Theme", "Jog", "Power on", "ITU region", "PC link", "Touch cal", "Firmware", "About"
 };
 
 // ITU region, coded as on the H4: 0 or 1 = Region 2, 2 = Region 1, 3 = Region 3
@@ -95,6 +96,17 @@ static const struct { const char *name; float vf; } l_coax[] = {
   {"RG-174", 0.66f}, {"RG-316", 0.69f}, {"RG-6", 0.85f}, {"RG-59", 0.66f},
 };
 #define L_COAX_COUNT ((int)(sizeof l_coax / sizeof l_coax[0]))
+#define L_COAX_IDX   ((L_CFG_COAX & 0x0F) % L_COAX_COUNT)
+
+// Themes: the accent colour (title bar, keys, highlights, curve). Green is a teal green, so
+// it stays apart from C_GOOD; the SWR colours (C_GOOD, C_FAIR, C_BAD) are the same in all.
+static const struct { const char *name; pixel_t accent; } l_themes[] = {
+  {"Violet", RGB565(180, 140, 255)}, {"Yellow", RGB565(255, 200, 0)}, {"Green", RGB565(0, 200, 160)},
+};
+#define L_THEME_COUNT ((int)(sizeof l_themes / sizeof l_themes[0]))
+#define L_THEME_IDX   ((L_CFG_COAX >> 4) % L_THEME_COUNT)
+static pixel_t l_accent = RGB565(180, 140, 255);   // Violet until the settings are read
+static void l_theme_apply(void) { l_accent = l_themes[L_THEME_IDX].accent; }
 
 #define L_KP_LEN   9                       // digits and one point in the number pad
 static const freq_t l_tune_steps[] = {1000, 10000, 100000, 1000000};
@@ -727,9 +739,10 @@ static const char *l_menu_label(int i) { return l_menu[i]; }
 static const char *l_menu_value(int i) {
   static const char *const gen[3] = {"Si5351", "MS5351", "SWC5351"};
   if (i == LM_CHECK && dt_band >= 0) return dt_bands[dt_band].name;
-  if (i == LM_CABLE) return l_coax[L_CFG_COAX % L_COAX_COUNT].name;
+  if (i == LM_CABLE) return l_coax[L_COAX_IDX].name;
   if (i == LM_GEN) return gen[config._band_mode % 3];
   if (i == LM_ROT) return (L_CFG_FLAGS & L_FLAG_ROT_ALT) ? "turned" : "ports up";
+  if (i == LM_THEME) return l_themes[L_THEME_IDX].name;
   if (i == LM_JOG) return (L_CFG_FLAGS & L_FLAG_JOG_REV) ? "reversed" : "normal";
   if (i == LM_PWR) return (L_CFG_BAND & L_BAND_PWR_MENU) ? "menu" : "last band";
   if (i == LM_ITU) return dt_itu_name(dt_itu);
@@ -748,7 +761,7 @@ static const char *l_band_value(int i) { return dt_band_cal_slot(i) >= 0 ? NULL 
 static const char *l_cal_label(int i) { return l_cal_ranges[i].name; }
 
 // SWR value colour: green to 1.5, yellow to 2, red above
-static pixel_t l_swr_color(float swr) { return swr <= 1.5f ? C_GOOD : swr <= 2.0f ? C_ACCENT : C_BAD; }
+static pixel_t l_swr_color(float swr) { return swr <= 1.5f ? C_GOOD : swr <= 2.0f ? C_FAIR : C_BAD; }
 // A label on the left and a value on the right, small font
 static void l_row(int y, const char *label, const char *value, pixel_t vc) {
   int lw = l_text(8, y, 0, 1, C_MUTED, C_BG, label);
@@ -1102,7 +1115,7 @@ static void l_cable_screen(void) {
   char b[32];
   l_title("CABLE CHECK", NULL);
   l_fill(0, L_BAR_H, L_W, L_KEYS_Y - L_BAR_H, C_BG);
-  int ci = L_CFG_COAX % L_COAX_COUNT;
+  int ci = L_COAX_IDX;
   bool feet = !(L_CFG_FLAGS & L_FLAG_METRES);
   if (!L.cab_done) {
     l_lines(8, 30, 2, C_TEXT, 26, "Far end open,\nthen MEASURE");
@@ -1253,6 +1266,8 @@ static void l_about_screen(void) {
   l_text(8, 99, 0, 1, C_TEXT, C_BG, "by Dude Tested and Friends");
   l_lines(8, 118, 1, C_MUTED, 12, "Free and open source (GPL).\nBuilt on NanoVNA-D by DiSlord,\nfrom the original NanoVNA by edy555.");
   l_lines(8, 160, 1, C_MUTED, 12, "github.com/HamRadioDude/\nNanoVNA-DipStick");
+  l_text(8, 248, 0, 1, C_MUTED, C_BG, "Based on DipStick by Dude Tested.");  // under the DUDE APPROVED banner
+  l_text(8, 261, 0, 1, C_ACCENT, C_BG, "Modified by HK3DG, Diego Guevara");
   if (L.about_taps >= 5) {
     l_fill(12, 196, L_W - 24, 40, C_ACCENT);
     l_text(L_W / 2, 206, 1, 2, C_BG, C_ACCENT, "DUDE APPROVED");
@@ -1359,6 +1374,8 @@ static void l_select(void) {
         case LM_SET:   l_go(LV_SETTINGS, 0); break;
         case LM_GEN:   config._band_mode = (config._band_mode + 1) % 3; si5351_set_band_mode(config._band_mode); config_save(); L.dirty = true; break;
         case LM_ROT:   L_CFG_FLAGS ^= L_FLAG_ROT_ALT; config_save(); l_rotate(); L.dirty = true; break;
+        case LM_THEME: L_CFG_COAX = (uint8_t)((L_CFG_COAX & 0x0F) | ((L_THEME_IDX + 1) % L_THEME_COUNT) << 4);
+                       l_theme_apply(); config_save(); L.dirty = true; break;
         case LM_JOG:   L_CFG_FLAGS ^= L_FLAG_JOG_REV; config_save(); L.dirty = true; break;
         case LM_PWR:   L_CFG_BAND ^= L_BAND_PWR_MENU; config_save(); L.dirty = true; break;
         case LM_ITU: {
@@ -1423,7 +1440,7 @@ static void l_move(int dir) {
       if (f != L.tune_f) { L.tune_f = f; l_tune_apply(); }
       break;
     }
-    case LV_CABLE: L_CFG_COAX = (L_CFG_COAX + L_COAX_COUNT + dir) % L_COAX_COUNT; L.dirty = true; break;
+    case LV_CABLE: L_CFG_COAX = (uint8_t)((L_CFG_COAX & 0xF0) | (L_COAX_IDX + L_COAX_COUNT + dir) % L_COAX_COUNT); L.dirty = true; break;
     case LV_COAX:
       if (L.cx_step == 0) {
         int v = L.cx_len10 + dir * l_cx_steps[L.cx_lstep];
@@ -1629,6 +1646,7 @@ bool dt_ui_draw(uint16_t redraw) {
 
 void dt_ui_enter(void) {
   L.active = true;
+  l_theme_apply();
   l_rotate();
   l_go(LV_MENU, LM_CHECK);
 }

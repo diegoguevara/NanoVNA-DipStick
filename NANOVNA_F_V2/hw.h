@@ -36,7 +36,7 @@
 #define C_BG     RGB(0, 0, 0)
 #define C_TEXT   RGB(255, 255, 255)
 #define C_MUTED  RGB(170, 170, 170)
-#define C_ACCENT RGB(255, 200, 0)
+#define C_ACCENT RGB(180, 140, 255)   /* the DT theme's accent (dt_screens.c) */
 #define C_GOOD   RGB(40, 220, 90)
 #define C_BAD    RGB(255, 70, 70)
 #define C_KEY    RGB(45, 45, 45)
