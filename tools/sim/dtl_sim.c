@@ -856,7 +856,8 @@ int main(int argc, char **argv) {
     sim_vbat = 3000; screen("check_battery_empty"); expect("below 3.2 V shows 0%", l_bat_pct == 0);
     // a board that cannot measure the battery: nothing drawn, band name back at the edge
     sim_vbat = -1; screen("check_no_battery_reading");
-    int ink = 0; for (int y = 0; y < L_BAR_H; y++) for (int x = L_W - 4; x < L_W; x++) if (fb[y][x][2] > 60 || fb[y][x][0] < 200) ink++;
+    int ink = 0;                                     // anything not the bar's own colour (its top left corner)
+    for (int y = 0; y < L_BAR_H; y++) for (int x = L_W - 4; x < L_W; x++) if (memcmp(fb[y][x], fb[0][0], 3)) ink++;
     expect("no reading: no battery field", l_bat_pct == -1 && l_bat_w == 0 && ink == 0);
     sim_vbat = 3950;
   }

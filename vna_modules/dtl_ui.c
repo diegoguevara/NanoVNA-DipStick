@@ -40,7 +40,8 @@ void lcd_set_rotation(uint8_t r);
 #define C_TEXT   RGB565(255, 255, 255)
 #define C_MUTED  RGB565(205, 205, 205)
 #define C_LINE   RGB565(70, 70, 70)
-#define C_ACCENT RGB565(255, 200, 0)
+#define C_ACCENT RGB565(180, 140, 255)  // violet, as the H4's DT theme (dt_screens.c)
+#define C_FAIR   RGB565(255, 200, 0)    // SWR 1.5 to 2: between C_GOOD and C_BAD
 #define C_GOOD   RGB565(40, 220, 90)
 #define C_WARN   RGB565(255, 140, 0)
 #define C_BAD    RGB565(255, 60, 60)
@@ -748,7 +749,7 @@ static const char *l_band_value(int i) { return dt_band_cal_slot(i) >= 0 ? NULL 
 static const char *l_cal_label(int i) { return l_cal_ranges[i].name; }
 
 // SWR value colour: green to 1.5, yellow to 2, red above
-static pixel_t l_swr_color(float swr) { return swr <= 1.5f ? C_GOOD : swr <= 2.0f ? C_ACCENT : C_BAD; }
+static pixel_t l_swr_color(float swr) { return swr <= 1.5f ? C_GOOD : swr <= 2.0f ? C_FAIR : C_BAD; }
 // A label on the left and a value on the right, small font
 static void l_row(int y, const char *label, const char *value, pixel_t vc) {
   int lw = l_text(8, y, 0, 1, C_MUTED, C_BG, label);
